@@ -69,6 +69,72 @@
       "options": {
         "passWithNoTests": true
       }
+    },
+    "prisma:generate": {
+      "executor": "nx:run-commands",
+      "options": {
+        "command": "prisma generate --schema=api/prisma/schema.prisma"
+      },
+      "cache": true,
+      "outputs": ["{workspaceRoot}/node_modules/.prisma/client"]
+    },
+    "prisma:migrate": {
+      "executor": "nx:run-commands",
+      "options": {
+        "command": "prisma migrate dev --schema=api/prisma/schema.prisma"
+      }
+    },
+    "prisma:deploy": {
+      "executor": "nx:run-commands",
+      "options": {
+        "command": "prisma migrate deploy --schema=api/prisma/schema.prisma"
+      }
+    },
+    "prisma:push": {
+      "executor": "nx:run-commands",
+      "options": {
+        "command": "prisma db push --schema=api/prisma/schema.prisma"
+      }
+    },
+    "prisma:reset": {
+      "executor": "nx:run-commands",
+      "options": {
+        "command": "prisma migrate reset --schema=api/prisma/schema.prisma"
+      }
+    },
+    "prisma:studio": {
+      "executor": "nx:run-commands",
+      "options": {
+        "command": "prisma studio --schema=api/prisma/schema.prisma --port=5555"
+      }
+    },
+    "seed": {
+      "executor": "nx:run-commands",
+      "options": {
+        "command": "tsx api/prisma/seed.ts"
+      }
+    },
+    "db:setup": {
+      "executor": "nx:run-commands",
+      "options": {
+        "commands": [
+          "docker compose up -d",
+          "nx run api:prisma:generate",
+          "nx run api:prisma:migrate --name init",
+          "nx run api:seed"
+        ],
+        "parallel": false
+      }
+    },
+    "db:reset": {
+      "executor": "nx:run-commands",
+      "options": {
+        "commands": [
+          "nx run api:prisma:reset",
+          "nx run api:seed"
+        ],
+        "parallel": false
+      }
     }
   }
 }
